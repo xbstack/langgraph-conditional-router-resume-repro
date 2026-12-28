@@ -46,6 +46,27 @@ This repository confirms the published-package behavior on LangGraph 1.2.11 for 
 
 As checked on 2026-09-11, upstream issue #8834 remained open and this repository had not verified a released framework fix.
 
+## 2026-12-28: asynchronous cancellation and parallel-node control
+
+Independent follow-up to [#8834](https://github.com/langchain-ai/langgraph/issues/8834#issuecomment-8144101381), on released LangGraph 1.3.3 / checkpoint 4.4.2, using the local `InMemorySaver` only. No model, credentials, network call or provider side effect is exercised.
+
+```bash
+uv run --no-project --with langgraph==1.3.3 --with langgraph-checkpoint==4.4.2 python repro/async_cancel_resume.py
+```
+
+The fixture uses an event to establish entry into an awaiting router, waits briefly for the independent sibling, cancels the task, records pending state, releases the gate, and resumes the same thread. It runs 12 conditions across durability modes, parallel versus single branch, and conditional-edge versus ordinary routing node.
+
+| Routing topology | Parallel sibling | Durability | Pending before resume | Sink executions |
+|---|---|---|---|---|
+| conditional edge | yes | sync / async | empty | 0 |
+| conditional edge | yes | exit | body | 1 |
+| conditional edge | no | sync / async / exit | body | 1 |
+| ordinary route node | yes or no | sync / async / exit | route_node | 1 |
+
+In the successful conditional-edge controls, the body executed twice even though only one body update remained in graph state. A separate ordinary routing node keeps the preceding body at one invocation in all six controls. This is an application-level containment pattern, not a framework fix. It does not verify external effect idempotency, distributed savers, hosted cancellation, or the upstream patch. Each matrix row is one controlled local execution, not a production failure-rate measurement.
+
+Actual machine/runtime details and all 12 rows: [logs/async-cancel-resume-20261228.json](logs/async-cancel-resume-20261228.json). AI assisted the reproduction and drafting; the recorded output comes from executing the fixture above.
+
 ## References
 
 - Upstream issue: https://github.com/langchain-ai/langgraph/issues/8834

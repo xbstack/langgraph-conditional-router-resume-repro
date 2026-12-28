@@ -1,0 +1,242 @@
+{
+  "python": "3.14.7",
+  "platform": "Darwin arm64",
+  "langgraph": "1.3.3",
+  "checkpoint": "4.4.2",
+  "results": [
+    {
+      "durability": "sync",
+      "parallel": false,
+      "topology": "conditional",
+      "pending_before_resume": [
+        "body"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 2,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "sync",
+      "parallel": false,
+      "topology": "node",
+      "pending_before_resume": [
+        "route_node"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "route",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 1,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "sync",
+      "parallel": true,
+      "topology": "conditional",
+      "pending_before_resume": [],
+      "result": {
+        "log": [
+          "body",
+          "parallel"
+        ]
+      },
+      "calls": {
+        "body": 1,
+        "route": 1,
+        "sink": 0
+      }
+    },
+    {
+      "durability": "sync",
+      "parallel": true,
+      "topology": "node",
+      "pending_before_resume": [
+        "route_node"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "parallel",
+          "route",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 1,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "async",
+      "parallel": false,
+      "topology": "conditional",
+      "pending_before_resume": [
+        "body"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 2,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "async",
+      "parallel": false,
+      "topology": "node",
+      "pending_before_resume": [
+        "route_node"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "route",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 1,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "async",
+      "parallel": true,
+      "topology": "conditional",
+      "pending_before_resume": [],
+      "result": {
+        "log": [
+          "body",
+          "parallel"
+        ]
+      },
+      "calls": {
+        "body": 1,
+        "route": 1,
+        "sink": 0
+      }
+    },
+    {
+      "durability": "async",
+      "parallel": true,
+      "topology": "node",
+      "pending_before_resume": [
+        "route_node"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "parallel",
+          "route",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 1,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "exit",
+      "parallel": false,
+      "topology": "conditional",
+      "pending_before_resume": [
+        "body"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 2,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "exit",
+      "parallel": false,
+      "topology": "node",
+      "pending_before_resume": [
+        "route_node"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "route",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 1,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "exit",
+      "parallel": true,
+      "topology": "conditional",
+      "pending_before_resume": [
+        "body"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "parallel",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 2,
+        "route": 2,
+        "sink": 1
+      }
+    },
+    {
+      "durability": "exit",
+      "parallel": true,
+      "topology": "node",
+      "pending_before_resume": [
+        "route_node"
+      ],
+      "result": {
+        "log": [
+          "body",
+          "parallel",
+          "route",
+          "sink"
+        ]
+      },
+      "calls": {
+        "body": 1,
+        "route": 2,
+        "sink": 1
+      }
+    }
+  ]
+}
